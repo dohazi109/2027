@@ -453,7 +453,7 @@ const frame = t => {
   // 느린 컴퓨터에서는 해상도를 낮춰 매끄럽게 유지한다
   if (GL && busy && t - lastT < 400 && location.hash !== '#hq') {
     slowSum += t - lastT; if (++slowN >= 24 || slowN >= 6 && slowSum > 600) { const avg = slowSum / slowN; slowSum = slowN = 0;
-      if (avg > 27) { if (scale > .45) { scale *= .8; size(); } else if (avg > 110) { usePlain(); relayout(); } } }
+      if (avg > 27) { if (scale > .45) { scale *= .8; size(); draw(t, warm, e); } else if (avg > 110) { usePlain(); relayout(); } } }
   }
   lastT = t;
 };
