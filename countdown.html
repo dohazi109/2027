@@ -403,7 +403,7 @@ const drawPlain = () => {
 const plainFrame = e => {
   for (let i = 0; i < 4; i++) root.style.setProperty('--c' + i, `rgb(${pal[i].map(v => Math.round(v * 255))})`);
   const c = $('fire2d'), g = c.getContext('2d'); if (!plainFrame.on && !firing(e)) return; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, c.width, c.height); plainFrame.on = firing(e); if (!plainFrame.on) return;
-  g.globalCompositeOperation = 'lighter'; h = c.height, sx = Math.min(W / H / 1.78, 1), z = Math.max(2, h * .0052);
+  g.globalCompositeOperation = 'lighter'; const h = c.height, sx = Math.min(W / H / 1.78, 1), z = Math.max(2, h * .0052);
   for (const b of BURSTS) { const a = e - b.t; if (a < 0 || a > b.life) continue; const r = rnd(b.seed * 1e4 | 0); g.fillStyle = `rgb(${b.c[a < .5 ? 0 : 1].map(v => v * 255 | 0)})`;
     for (let i = 0; i < 90; i++) { const an = r() * 6.2832, y = r() * 2 - 1, rr = Math.sqrt(1 - y * y) * b.size;
       for (let j = 0; j < 4; j++) { const t = a - j * .05; if (t < 0) break; const q = 1 - Math.exp(-2.7 * t); g.globalAlpha = clamp((b.life - a) / b.life * 1.4) * (1 - j / 4); g.fillRect(c.width / 2 + (b.x * sx + Math.cos(an) * rr * q) * h, h / 2 - (b.y + Math.sin(an) * rr * q - b.g * t * t) * h, z, z); } } }
